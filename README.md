@@ -17,7 +17,6 @@ Gaskosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. Si
 - Monatliche Gesamtkosten auf einen Blick
 - Verbleibender Abschlag oder Budgetüberschreitung
 - Automatische Budgetampel: Grün unter 80 %, Orange ab 80 % bis 100 %, Rot bei Überschreitung
-
 - Aufklappbare Kostendetails und Übersicht der letzten zwölf Monate mit verfügbaren Daten
 - Automatische Sprache und Währung aus Home Assistant
 - Alle 24 EU-Amtssprachen sowie weitere europäische Sprachen
@@ -36,6 +35,7 @@ Gaskosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. Si
 
 Im Energie-Dashboard muss der Gasverbrauch mit Gaskosten eingerichtet sein. Die Karte verwendet die vorhandenen Kostenstatistiken und aktualisiert sie regelmäßig. Der Tarif muss zur Sensoreinheit passen. Bei einem Volumenzähler (m³) und einem Tarif pro kWh kann eine vorgelagerte Umrechnung mit Brennwert und Zustandszahl nötig sein.
 
+- Gesamtkosten = Verbrauchskosten + monatlicher Grundpreis
 - Restbudget = monatlicher Abschlag − Gesamtkosten
 
 Der Grundpreis darf nicht bereits in den Kostenstatistiken enthalten sein. Historische Arbeitspreise werden über die gespeicherten Kosten berücksichtigt; für historische Grundpreise verwendet die Karte den aktuell eingestellten Wert. Fehlende Monatsdaten werden nicht als null ausgegeben.
@@ -48,7 +48,6 @@ Gaskosten Manager is a multilingual Home Assistant dashboard card that displays 
 
 - Monthly total costs and remaining budget
 - Green, orange and red budget indicator
-
 - Expandable cost breakdown and monthly history
 - Automatic language and currency formatting
 - Visual configuration, light and dark themes
@@ -63,7 +62,7 @@ Gaskosten Manager is a multilingual Home Assistant dashboard card that displays 
 
 ### Requirements
 
-Grid gas costs must be configured in the Home Assistant Energy dashboard. The card uses recorded gas costs and adds the configured fixed monthly fee. Do not include that fee twice. Historic fixed fees are not stored separately. Export compensation is deducted when complete recorded compensation data is available; otherwise gross costs are shown and missing data is indicated in cost details. Currency formatting does not convert values; use the currency of your Energy dashboard.
+Gas costs must be configured in the Home Assistant Energy dashboard. The card uses recorded gas costs and adds the configured fixed monthly fee. Do not include that fee twice. Historic fixed fees are not stored separately. Currency formatting does not convert values; use the currency of your Energy dashboard.
 
 All 24 official EU languages and nine additional European languages are included, with English as fallback. Community translation feedback is welcome.
 
