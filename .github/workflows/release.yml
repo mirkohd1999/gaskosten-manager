@@ -16,8 +16,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
+          if gh release view v1.0.1 >/dev/null 2>&1; then
             echo "Release already exists"
           else
-            gh release create v1.0.0 dist/gaskosten-manager.js --target "$GITHUB_SHA" --title "v1.0.0 – Gaskosten Manager" --notes "Initial gas cost dashboard card for Home Assistant."
+            gh release create v1.0.1 dist/gaskosten-manager.js --target "$GITHUB_SHA" --title "v1.0.1 – Gaskosten Manager" --notes "HACS validation passed; repository metadata and documentation completed."
           fi
