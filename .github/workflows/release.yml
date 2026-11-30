@@ -1,0 +1,23 @@
+name: Publish HACS release
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/release.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check dist/gaskosten-manager.js
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "Release already exists"
+          else
+            gh release create v1.0.0 dist/gaskosten-manager.js --target "$GITHUB_SHA" --title "v1.0.0 – Gaskosten Manager" --notes "Initial gas cost dashboard card for Home Assistant."
+          fi
