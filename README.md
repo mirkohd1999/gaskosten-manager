@@ -1,4 +1,4 @@
-# 🔥 Gaskosten Manager
+# 🔥 Gaskosten Manager - BETA
 
 **Your gas costs at a glance – directly in Home Assistant.**
 
