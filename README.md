@@ -1,8 +1,8 @@
 # 🔥 Gaskosten Manager - BETA
 
-**Your gas costs at a glance – directly in Home Assistant.**
-
 > **Experimentelle Beta – in Vorbereitung. Noch nicht zur Installation freigegeben.**
+
+**Your gas costs at a glance – directly in Home Assistant.**
 
 [![Latest release](https://img.shields.io/github/v/release/mirkohd1999/gaskosten-manager)](https://github.com/mirkohd1999/gaskosten-manager/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
