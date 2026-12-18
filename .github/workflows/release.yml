@@ -17,8 +17,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.1.0 >/dev/null 2>&1; then
+          if gh release view v1.1.1 >/dev/null 2>&1; then
             echo "Release already exists"
           else
-            gh release create v1.1.0 dist/gaskosten-manager.js --target "$GITHUB_SHA" --title "v1.1.0 – Gaskosten Manager" --notes "Design and card editor aligned with Stromkosten Manager; monthly gas forecast, daily costs, 42 language codes and updated documentation."
+            gh release create v1.1.1 dist/gaskosten-manager.js --target "$GITHUB_SHA" --title "v1.1.1 – Gaskosten Manager" --notes "Monthly and annual gas cost forecasts, including fixed fees and expected remaining budget or overrun. Updated 42 languages, documentation and tests."
           fi

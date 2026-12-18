@@ -6,7 +6,7 @@
 
 **Deine Gaskosten auf einen Blick – direkt in Home Assistant.**
 
-Behalte deinen Gasverbrauch und dein Budget im Blick und schätze zukünftige Gaskosten für den laufenden Monat ab.
+Behalte deinen Gasverbrauch und dein Budget im Blick und schätze zukünftige Gaskosten für den laufenden Monat und das Kalenderjahr ab.
 
 [![Aktuelle Version](https://img.shields.io/github/v/release/mirkohd1999/gaskosten-manager?label=Version)](https://github.com/mirkohd1999/gaskosten-manager/releases/latest)
 [![Downloads gesamt](https://img.shields.io/github/downloads/mirkohd1999/gaskosten-manager/total?label=Downloads%20gesamt)](https://github.com/mirkohd1999/gaskosten-manager/releases)
@@ -37,7 +37,7 @@ Behalte deinen Gasverbrauch und dein Budget im Blick und schätze zukünftige Ga
 | Gaskosten | Tageskosten, monatliche Gesamtkosten und bis zu zwölf Monate mit verfügbaren Statistiken |
 | Budget | Monatlicher Abschlag oder eigenes Gasbudget mit verbleibendem Betrag und Budgetampel |
 | Gastarif | Grundpreis pro Tag, Monat oder Jahr; aufgezeichnete Kosten aus dem Energie-Dashboard |
-| Prognose | Geschätzte Monatskosten und erwartetes Restbudget oder Überschreitung |
+| Prognose | Geschätzte Monats- und Jahreskosten sowie erwartetes Restbudget oder Überschreitung |
 | Dashboard | Grafischer Karteneditor, helle und dunkle Designs, kompakte Darstellung auf Smartphones |
 | Sprachen | Automatische Sprachwahl mit 42 Sprachcodes und unabhängiger Währungsauswahl |
 
@@ -86,7 +86,7 @@ Die JavaScript-Datei muss nur einmal eingebunden werden. Verwende nicht gleichze
 
 | Karte | Inhalt |
 | --- | --- |
-| **Gaskosten Manager** | Gaskosten, Budgetampel, Kostendetails, Monatsprognose und Monatsübersicht |
+| **Gaskosten Manager** | Gaskosten, Budgetampel, Kostendetails, Monats- und Jahresprognose sowie Monatsübersicht |
 
 ### Einblicke
 
@@ -96,7 +96,7 @@ Die JavaScript-Datei muss nur einmal eingebunden werden. Verwende nicht gleichze
 
 Im Karteneditor stellst du den monatlichen Abschlag oder dein Budget, den Grundpreis, dessen Zeitraum und die Währung ein. Die Gaskosten werden aus dem Energie-Dashboard übernommen. Die Budgetampel ist grün unter 80 %, orange ab 80 % und rot bei Budgetüberschreitung.
 
-Die aufklappbare Kostenprognose ist standardmäßig aktiviert. Sie benötigt mindestens drei abgeschlossene Tage mit vollständigen Kostendaten des laufenden Monats. Der laufende, noch nicht abgeschlossene Tag wird für die Prognose nicht verwendet.
+Die aufklappbare Kostenprognose ist standardmäßig aktiviert. Sie benötigt mindestens drei abgeschlossene Tage mit vollständigen Kostendaten des laufenden Monats. Der laufende, noch nicht abgeschlossene Tag wird für die Prognose nicht verwendet. Für die Jahresprognose müssen zusätzlich alle erforderlichen Vormonate des laufenden Kalenderjahres vorliegen. Das Jahresbudget entspricht zwölf aktuellen Monatsbudgets.
 
 <details>
 <summary>Optionale YAML-Beispiele</summary>
@@ -147,6 +147,7 @@ Gesamtkosten ergeben sich aus aufgezeichneten Gasverbrauchskosten plus Grundprei
 
 - Das Verbrauchsbudget entspricht dem Monatsbudget abzüglich des monatlichen Grundpreises. Die Budgetauslastung bezieht sich bei positivem Verbrauchsbudget auf die aufgezeichneten Verbrauchskosten.
 - Die Monatsprognose berechnet den Durchschnitt der Verbrauchskosten aller abgeschlossenen Tage des laufenden Monats, multipliziert ihn mit den Kalendertagen und addiert den monatlichen Grundpreis. Die Differenz zum Abschlag ist das geschätzte Restbudget oder die Überschreitung.
+- Die Jahresprognose summiert die aufgezeichneten Verbrauchskosten abgeschlossener Vormonate und schätzt den laufenden Monat sowie die restlichen Kalendermonate mit dem aktuellen Tagesdurchschnitt. Die jeweiligen monatlichen Grundpreise werden addiert. Das Jahresbudget entspricht zwölf Monatsbudgets.
 - Prognosen ersetzen keine Gasabrechnung. Wetter, Tarifwechsel und Verbrauchsschwankungen können die tatsächlichen Gaskosten erheblich verändern.
 - Historische Grundpreise beruhen auf der aktuellen Konfiguration. Der Tarif muss zur Sensoreinheit passen. Bei einem Volumenzähler (m³) und einem Tarif pro kWh kann eine vorgelagerte Umrechnung mit Brennwert und Zustandszahl nötig sein.
 - Die Statistikabfrage erfolgt etwa alle fünf Minuten. Die Recorder-Daten können verzögert vorliegen.
@@ -175,6 +176,7 @@ Die Währung ist unabhängig von der Sprache wählbar, beispielsweise EUR, CHF, 
 | Neue Funktionen fehlen | Installierte Erweiterung prüfen und Browser mit **Strg + F5** aktualisieren |
 | Keine Gaskosten | Gasverbrauch und Gaskosten im Energie-Dashboard prüfen |
 | Keine Kostenprognose | Vollständige Kostendaten für mindestens drei abgeschlossene Tage des laufenden Monats prüfen |
+| Keine Jahresprognose | Verfügbare Kostendaten der abgeschlossenen Vormonate prüfen |
 | Währung oder Kosten stimmen nicht | Währung, Gastarif, Sensoreinheit und Grundpreis-Einstellungen prüfen |
 
 ## Aktualisierungen und Support

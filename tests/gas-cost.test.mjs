@@ -112,3 +112,57 @@ test("optional daily statistics failure preserves current monthly data, and gas 
   assert.equal(rec.length,2);
   assert.equal(rec[0].statistic_ids.join(","),"gas");
 });
+
+test("annual forecast combines recorded earlier months, estimated remaining months and fixed fees",()=>{
+  const idx=dailyIndex(sample,["gas"],"UTC");
+  const f=forecastFromDays(idx,["gas"],"2028-02-04",12,120,new Map([["2028-01",90]]));
+  assert.equal(f.monthly,99);
+  assert.equal(f.yearly,1239);
+  assert.equal(f.yearlyLeft,201);
+});
+test("annual forecast is independently unavailable when a past month is missing",()=>{
+  const idx=dailyIndex(sample,["gas"],"UTC");
+  const f=forecastFromDays(idx,["gas"],"2028-02-04",12,120);
+  assert.equal(f.monthly,99);
+  assert.equal(f.yearly,null);
+  assert.equal(f.yearlyLeft,null);
+});
+test("January annual forecast and leap-year daily fees are correctly calculated",()=>{
+  const rows=[1,2,3].map(d=>day("2028-01-0"+d,3));
+  const idx=dailyIndex({gas:rows},["gas"],"UTC");
+  const f=forecastFromDays(idx,["gas"],"2028-01-04",31,120,new Map(),date=>monthlyFee(1,"day",date));
+  assert.equal(f.monthly,124);
+  assert.equal(f.yearly,1464);
+  assert.equal(f.yearlyLeft,-24);
+});
+test("zero recorded monthly costs are valid and annual fees are counted once",()=>{
+  const idx=dailyIndex(sample,["gas"],"UTC");
+  const f=forecastFromDays(idx,["gas"],"2028-02-04",10,120,new Map([["2028-01",0]]),date=>monthlyFee(120,"year",date));
+  assert.equal(f.yearly,1125);
+  assert.equal(f.yearlyLeft,315);
+});
+test("annual forecast is displayed in the same expandable section",()=>{
+  const OriginalDate=Date;
+  context.Date=class extends Date {
+    constructor(...args){super(...(args.length?args:["2028-02-04T12:00:00Z"]));}
+    static now(){return new OriginalDate("2028-02-04T12:00:00Z").getTime();}
+  };
+  try{
+    const card=new GaskostenManager();
+    card.config={...GaskostenManager.getStubConfig(),grundpreis:12};
+    card._hass={language:"de",config:{time_zone:"UTC",currency:"EUR"}};
+    card.cost=9;card.currentMonth=new Date("2028-02-01");
+    card.rows=[["2028-02",9],["2028-01",90]];
+    card.dailyDate="2028-02-04";card.dailyIds=["gas"];card.dailyIndex=dailyIndex(sample,["gas"],"UTC");
+    card.render();
+    const flatten=el=>[el.textContent,...el.children.flatMap(flatten)].filter(Boolean);
+    let txt=flatten(card.shadowRoot.querySelector(".forecast-details"));
+    assert.ok(txt.includes("Voraussichtliche Monatskosten"));
+    assert.ok(txt.includes("Voraussichtliche Jahreskosten"));
+    assert.ok(txt.includes("Voraussichtliches Jahresbudget übrig"));
+    card.rows=[["2028-02",9]];card.render();
+    txt=flatten(card.shadowRoot.querySelector(".forecast-details"));
+    assert.ok(txt.includes(translations.de.forecastYearMissing));
+    assert.ok(txt.includes("Voraussichtliche Monatskosten"));
+  }finally{delete context.Date;}
+});

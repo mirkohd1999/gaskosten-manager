@@ -6,7 +6,7 @@
 
 **Your gas costs at a glance – directly in Home Assistant.**
 
-Keep track of your gas usage and budget and estimate gas costs for the current month.
+Keep track of your gas usage and budget and estimate gas costs for the current month and calendar year.
 
 [![Latest version](https://img.shields.io/github/v/release/mirkohd1999/gaskosten-manager?label=Version)](https://github.com/mirkohd1999/gaskosten-manager/releases/latest)
 [![Total downloads](https://img.shields.io/github/downloads/mirkohd1999/gaskosten-manager/total?label=Downloads%20gesamt)](https://github.com/mirkohd1999/gaskosten-manager/releases)
@@ -37,7 +37,7 @@ Keep track of your gas usage and budget and estimate gas costs for the current m
 | Gas costs | Today's costs, monthly total costs and up to twelve months with available statistics |
 | Budget | Monthly payment or custom gas budget, remaining budget and color-coded indicator |
 | Gas tariff | Daily, monthly or annual fixed fee; recorded costs from the Energy dashboard |
-| Forecast | Estimated monthly costs and expected remaining budget or overrun |
+| Forecast | Estimated monthly and annual costs and expected remaining budget or overrun |
 | Dashboard | Visual card editor, light and dark themes, compact smartphone layout |
 | Languages | Automatic language selection with 42 language codes and independent currency selection |
 
@@ -86,7 +86,7 @@ Only register the JavaScript file once. Do not mix manual and Marketplace-manage
 
 | Card | Content |
 | --- | --- |
-| **Gaskosten Manager** | Gas costs, budget indicator, cost details, monthly forecast and monthly overview |
+| **Gaskosten Manager** | Gas costs, budget indicator, cost details, monthly and annual forecast and monthly overview |
 
 ### Preview
 
@@ -96,7 +96,7 @@ Only register the JavaScript file once. Do not mix manual and Marketplace-manage
 
 Choose the monthly payment or budget, fixed fee and its period, and currency in the card editor. The card reads gas costs from the Energy dashboard. The budget indicator is green below 80%, orange from 80% and red when the budget is exceeded.
 
-The expandable monthly forecast is enabled by default. It requires at least three completed days of complete cost data in the current month and excludes today's incomplete data.
+The expandable cost forecast is enabled by default. It requires at least three completed days of complete cost data in the current month and excludes today's incomplete data. The annual forecast additionally requires recorded costs for all preceding months of the calendar year. The annual budget is twelve times the current monthly budget.
 
 <details>
 <summary>Optional YAML examples</summary>
@@ -143,6 +143,7 @@ Total costs are recorded gas usage costs plus the fixed fee. Do not include the 
 
 - The consumption budget is the monthly budget minus the monthly fixed fee.
 - The monthly forecast multiplies the average usage cost of all completed days by the days in the month and adds the monthly fixed fee. The difference from the payment is the estimated remaining budget or overrun.
+- The annual forecast adds recorded usage costs from completed preceding months to the estimated usage costs of the current and remaining months, using the current daily average. Fixed fees are included for each calendar month; the annual budget equals twelve monthly budgets.
 - Forecasts are not gas bills. Actual costs may vary considerably depending on weather, tariffs and usage.
 - Historical fixed fees use current configuration. The tariff must match the sensor unit: a volume meter (m³) with a tariff per kWh may need prior conversion using calorific value and conversion factor.
 - Statistics refresh approximately every five minutes. Recorder data may be delayed.
@@ -169,6 +170,7 @@ Unsupported languages fall back to English. Translations are checked for complet
 | New features missing | Verify the installed extension and refresh with **Ctrl + F5** |
 | No gas costs | Check gas usage and cost configuration in the Energy dashboard |
 | No forecast | Check complete gas cost statistics for at least three completed days this month |
+| No annual forecast | Check cost statistics for preceding completed months |
 | Incorrect currency or amount | Check currency, gas tariff, sensor units and fixed fee |
 
 ## Updates and support
