@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Suivez vos dépenses et votre budget, et estimez les coûts du mois et de l’an
 | Budget mensuel de gaz | Acompte ou budget mensuel avec solde et indicateur coloré. |
 | Abonnement | Abonnement journalier, mensuel ou annuel, coûts enregistrés dans le tableau de bord Énergie. |
 | Prévision des coûts | Prévisions mensuelle et annuelle avec solde ou dépassement. |
+| Période de facturation | Coût estimé de la période · Remboursement estimé / Supplément estimé à payer · Mensualité conseillée |
 | Tableau de bord | Éditeur graphique, thèmes clair et sombre, affichage mobile. |
 | Langues et devises | 42 codes de langue et devise indépendante. |
 
@@ -87,6 +88,10 @@ Modifiez un tableau de bord, ajoutez la carte Gaskosten Manager et enregistrez-l
 
 La prévision mensuelle utilise la moyenne des coûts de consommation des jours terminés (au moins trois jours complets), multipliée par les jours du mois, plus l’abonnement. La prévision annuelle additionne les mois précédents enregistrés et estime les mois restants avec cette moyenne et les abonnements correspondants. Le budget annuel vaut douze budgets mensuels. Les données manquantes ne sont pas remplacées ; le temps, la saison de chauffage et les tarifs peuvent modifier les coûts.
 
+Facultatif : choisissez la date de début de facturation dans l’éditeur (`billing_start`, format `YYYY-MM-DD`). La période se renouvelle tous les douze mois ; le 29 février devient le 28 février les années non bissextiles. La prévision de facturation apparaît sous la prévision des coûts. En mode mensualités, elle indique le remboursement ou le supplément estimé et la mensualité conseillée (un douzième du coût prévu, arrondi à l’unité monétaire supérieure). En mode budget, seuls les coûts estimés sont affichés. Sans date, l’affichage reste inchangé.
+
+Prévision indisponible : au moins trois jours terminés et des statistiques de coûts complètes depuis le début de la période sont nécessaires. Estimation linéaire à partir des jours terminés ; abonnement au prorata. Le mode mensualités suppose douze mensualités actuelles, non les paiements réels.
+
 <details>
 <summary>Exemples YAML facultatifs</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Période de l’abonnement : `day`, `month` ou `year`. Type de `budget` : `payment` ou `budget`. Une devise vide reprend celle de Home Assistant. `kostensensor` peut désigner une statistique de coût personnalisée. Les configurations existantes restent compatibles.

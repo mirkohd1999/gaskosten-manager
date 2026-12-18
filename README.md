@@ -37,7 +37,7 @@ Behalte deinen Gasverbrauch und dein Budget im Blick und schätze zukünftige Ga
 | Gaskosten | Tageskosten, monatliche Gesamtkosten und bis zu zwölf Monate mit verfügbaren Statistiken |
 | Budget | Monatlicher Abschlag oder eigenes Gasbudget mit verbleibendem Betrag und Budgetampel |
 | Gastarif | Grundpreis pro Tag, Monat oder Jahr; aufgezeichnete Kosten aus dem Energie-Dashboard |
-| Prognose | Geschätzte Monats- und Jahreskosten sowie erwartetes Restbudget oder Überschreitung |
+| Prognose | Geschätzte Monats- und Jahreskosten, erwartetes Restbudget und optionaler jährlicher Abrechnungszeitraum mit Nachzahlung, Rückerstattung und Abschlagsempfehlung |
 | Dashboard | Grafischer Karteneditor, helle und dunkle Designs, kompakte Darstellung auf Smartphones |
 | Sprachen | Automatische Sprachwahl mit 42 Sprachcodes und unabhängiger Währungsauswahl |
 
@@ -98,6 +98,8 @@ Im Karteneditor stellst du den monatlichen Abschlag oder dein Budget, den Grundp
 
 Die aufklappbare Kostenprognose ist standardmäßig aktiviert. Sie benötigt mindestens drei abgeschlossene Tage mit vollständigen Kostendaten des laufenden Monats. Der laufende, noch nicht abgeschlossene Tag wird für die Prognose nicht verwendet. Für die Jahresprognose müssen zusätzlich alle erforderlichen Vormonate des laufenden Kalenderjahres vorliegen. Das Jahresbudget entspricht zwölf aktuellen Monatsbudgets.
 
+Optional kannst du im Karteneditor den **Abrechnungsbeginn** als Datum festlegen. Der Abrechnungszeitraum wiederholt sich automatisch alle zwölf Monate; bei einem Start am 29. Februar gilt in Jahren ohne Schalttag der 28. Februar. Die zusätzliche Abrechnungsprognose erscheint unter **Kostenprognose**. Im Abschlagsmodus zeigt sie die voraussichtliche Nachzahlung oder Rückerstattung sowie einen geschätzten monatlichen Abschlag. Im Budgetmodus werden nur die prognostizierten Abrechnungskosten angezeigt. Ohne Startdatum ändert sich die Anzeige nicht.
+
 <details>
 <summary>Optionale YAML-Beispiele</summary>
 
@@ -111,9 +113,10 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
-Grundpreis-Zeitraum: `day`, `month` oder `year`. Budgetart: `payment` oder `budget`. Eine leere Währungsangabe übernimmt die Home-Assistant-Währung. Vorhandene Konfigurationen bleiben kompatibel.
+Grundpreis-Zeitraum: `day`, `month` oder `year`. Budgetart: `payment` oder `budget`. Eine leere Währungsangabe übernimmt die Home-Assistant-Währung. Vorhandene Konfigurationen bleiben kompatibel. `billing_start` ist optional (Datum im Format `JJJJ-MM-TT`).
 
 Optional kann mit `kostensensor` eine eigene Kostenstatistik angegeben werden.
 
@@ -148,6 +151,7 @@ Gesamtkosten ergeben sich aus aufgezeichneten Gasverbrauchskosten plus Grundprei
 - Das Verbrauchsbudget entspricht dem Monatsbudget abzüglich des monatlichen Grundpreises. Die Budgetauslastung bezieht sich bei positivem Verbrauchsbudget auf die aufgezeichneten Verbrauchskosten.
 - Die Monatsprognose berechnet den Durchschnitt der Verbrauchskosten aller abgeschlossenen Tage des laufenden Monats, multipliziert ihn mit den Kalendertagen und addiert den monatlichen Grundpreis. Die Differenz zum Abschlag ist das geschätzte Restbudget oder die Überschreitung.
 - Die Jahresprognose summiert die aufgezeichneten Verbrauchskosten abgeschlossener Vormonate und schätzt den laufenden Monat sowie die restlichen Kalendermonate mit dem aktuellen Tagesdurchschnitt. Die jeweiligen monatlichen Grundpreise werden addiert. Das Jahresbudget entspricht zwölf Monatsbudgets.
+- Die Abrechnungsprognose verwendet mindestens drei abgeschlossene Tage und vollständige Kostenstatistiken seit dem Beginn des laufenden Abrechnungszeitraums. Der Grundpreis wird zeitanteilig berücksichtigt. Die Prognose nimmt zwölf Zahlungen in Höhe des aktuellen Monatsabschlags an; tatsächliche Zahlungen und frühere Abschlagsänderungen sind nicht bekannt. Der empfohlene Monatsabschlag entspricht einem Zwölftel der prognostizierten Gesamtkosten (mindestens null, auf die kleinste Währungseinheit aufgerundet).
 - Prognosen ersetzen keine Gasabrechnung. Wetter, Tarifwechsel und Verbrauchsschwankungen können die tatsächlichen Gaskosten erheblich verändern.
 - Historische Grundpreise beruhen auf der aktuellen Konfiguration. Der Tarif muss zur Sensoreinheit passen. Bei einem Volumenzähler (m³) und einem Tarif pro kWh kann eine vorgelagerte Umrechnung mit Brennwert und Zustandszahl nötig sein.
 - Die Statistikabfrage erfolgt etwa alle fünf Minuten. Die Recorder-Daten können verzögert vorliegen.
@@ -177,6 +181,7 @@ Die Währung ist unabhängig von der Sprache wählbar, beispielsweise EUR, CHF, 
 | Keine Gaskosten | Gasverbrauch und Gaskosten im Energie-Dashboard prüfen |
 | Keine Kostenprognose | Vollständige Kostendaten für mindestens drei abgeschlossene Tage des laufenden Monats prüfen |
 | Keine Jahresprognose | Verfügbare Kostendaten der abgeschlossenen Vormonate prüfen |
+| Keine Abrechnungsprognose | Startdatum und vollständige tägliche Kostenstatistiken seit Abrechnungsbeginn prüfen |
 | Währung oder Kosten stimmen nicht | Währung, Gastarif, Sensoreinheit und Grundpreis-Einstellungen prüfen |
 
 ## Aktualisierungen und Support

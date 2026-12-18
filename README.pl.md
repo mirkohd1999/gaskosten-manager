@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Kontroluj koszty, budżet oraz prognozę na miesiąc i rok kalendarzowy.
 | Miesięczny budżet na gaz | Miesięczna zaliczka lub własny budżet z pozostałą kwotą i kolorowym wskaźnikiem. |
 | Opłata stała | Opłata stała dzienna, miesięczna lub roczna i koszty z panelu Energia. |
 | Prognoza kosztów | Prognozy miesięczne i roczne z saldem lub przekroczeniem. |
+| Okres rozliczeniowy | Szacowany koszt rozliczenia · Szacowany zwrot / Szacowana dopłata · Zalecana miesięczna zaliczka |
 | Panel | Edytor graficzny, jasne i ciemne motywy, widok mobilny. |
 | Języki i waluty | 42 kody języków i niezależna waluta. |
 
@@ -87,6 +88,10 @@ Edytuj panel, dodaj kartę Gaskosten Manager i zapisz. Ustaw zaliczkę lub budż
 
 Prognoza miesięczna mnoży średni koszt zużycia z zakończonych dni (co najmniej trzech pełnych) przez liczbę dni miesiąca i dodaje opłatę stałą. Roczna sumuje zapisane poprzednie miesiące i szacuje pozostałe na podstawie tej średniej oraz opłat stałych. Roczny budżet to dwanaście miesięcznych. Brakujące dane nie są wymyślane; pogoda, sezon grzewczy i taryfy wpływają na koszty.
 
+Opcjonalnie ustaw datę początku okresu rozliczeniowego w edytorze (`billing_start`, format `YYYY-MM-DD`). Okres powtarza się co dwanaście miesięcy; 29 lutego staje się 28 lutego w latach nieprzestępnych. Prognoza rozliczenia pojawia się pod prognozą kosztów. Tryb zaliczek pokazuje szacowany zwrot lub dopłatę oraz zalecaną zaliczkę (jedna dwunasta szacowanych kosztów, zaokrąglona w górę do najmniejszej jednostki waluty). Tryb budżetu pokazuje tylko szacowane koszty. Bez daty widok pozostaje bez zmian.
+
+Brak prognozy: wymagane są co najmniej trzy zakończone dni i pełne statystyki kosztów od początku okresu. Szacunek liniowy na podstawie zakończonych dni; opłata stała proporcjonalna do czasu. Tryb zaliczek zakłada dwanaście obecnych zaliczek, a nie rzeczywiste wpłaty.
+
 <details>
 <summary>Opcjonalne przykłady YAML</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Okres opłaty stałej: `day`, `month` lub `year`. Typ budżetu: `payment` lub `budget`. Pusta waluta oznacza walutę Home Assistant. `kostensensor` pozwala wskazać własną statystykę kosztów. Dotychczasowe konfiguracje pozostają zgodne.

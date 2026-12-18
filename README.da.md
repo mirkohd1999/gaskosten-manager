@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Følg forbrug og budget, og anslå omkostninger for måneden og kalenderåret.
 | Månedligt gasbudget | Månedlig aconto eller eget budget med restbeløb og farveindikator. |
 | Fast afgift | Fast afgift pr. dag, måned eller år og registrerede omkostninger fra Energi. |
 | Omkostningsprognose | Måneds- og årsprognoser med resterende budget eller overskridelse. |
+| Afregningsperiode | Anslåede afregningsomkostninger · Anslået tilbagebetaling / Anslået efterbetaling · Anbefalet månedligt acontobeløb |
 | Dashboard | Grafisk editor, lyst og mørkt tema og mobilvisning. |
 | Sprog og valutaer | 42 sprogkoder og selvstændigt valutavalg. |
 
@@ -87,6 +88,10 @@ Rediger et dashboard, tilføj Gaskosten Manager og gem. Indstil aconto eller må
 
 Månedsprognosen bruger gennemsnittet af forbrugsomkostninger for afsluttede dage (mindst tre hele dage), ganget med månedens dage, plus fast afgift. Årsprognosen summerer registrerede forudgående måneder og estimerer de resterende med samme gennemsnit og afgifter. Årsbudgettet er tolv månedsbudgetter. Manglende data erstattes ikke; vejr, fyringssæson og tariffer kan ændre udgifterne.
 
+Angiv eventuelt startdatoen for afregning i editoren (`billing_start`, format `YYYY-MM-DD`). Perioden gentages hver tolvte måned; 29. februar bliver 28. februar i ikke-skudår. Afregningsprognosen findes under omkostningsprognosen. Acontotilstanden viser anslået tilbage- eller efterbetaling samt anbefalet månedlig betaling (en tolvtedel af de anslåede omkostninger, afrundet op til mindste valutaenhed). Budgettilstanden viser kun de anslåede omkostninger. Uden dato ændres visningen ikke.
+
+Ingen prognose: mindst tre afsluttede dage og komplette omkostningsdata fra periodens begyndelse er nødvendige. Lineært skøn fra afsluttede dage; fast gebyr forholdsmæssigt. Acontotilstanden antager tolv aktuelle månedlige acontobeløb, ikke faktiske betalinger.
+
 <details>
 <summary>Valgfrie YAML-eksempler</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Periode for fast afgift: `day`, `month` eller `year`. Budgettype: `payment` eller `budget`. Tom valuta bruger Home Assistants valuta. `kostensensor` angiver en brugerdefineret omkostningsstatistik. Eksisterende konfigurationer virker fortsat.

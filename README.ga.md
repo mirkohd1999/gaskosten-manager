@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Coinnigh súil ar thomhaltas agus ar bhuiséad agus déan meastachán ar chostai
 | Buiséad míosúil gáis | Íocaíocht mhíosúil nó buiséad saincheaptha le fuílleach agus táscaire daite. |
 | Táille sheasta | Táille sheasta laethúil, mhíosúil nó bhliantúil agus costais taifeadta ón deais Fuinnimh. |
 | Réamhaisnéis costais | Réamhaisnéis mhíosúil agus bhliantúil le fuílleach nó sárú buiséid. |
+| Tréimhse bhilleála | Costais mheasta na tréimhse · Aisíocaíocht mheasta / Íocaíocht bhreise mheasta · Íocaíocht mhíosúil mholta |
 | Deais | Eagarthóir grafach, téamaí geala agus dorcha, leagan soghluaiste. |
 | Teangacha agus airgeadraí | 42 cód teanga agus rogha airgeadra neamhspleách. |
 
@@ -87,6 +88,10 @@ Cuir deais in eagar, cuir Gaskosten Manager leis agus sábháil. Socraigh an ío
 
 Úsáideann an réamhaisnéis mhíosúil meánchostas tomhaltais na laethanta críochnaithe (trí lá iomlána ar a laghad), iolraithe faoi laethanta na míosa, agus cuirtear an táille sheasta leis. Suimíonn an réamhaisnéis bhliantúil costais na míonna roimhe sin agus meastar na míonna eile leis an meán sin agus na táillí cuí. Is ionann an buiséad bliantúil agus dhá bhuiséad mhíosúla dhéag. Ní chumtar sonraí atá in easnamh; féadfaidh an aimsir, an séasúr téimh agus taraifí na costais a athrú.
 
+Is féidir dáta tosaithe na tréimhse billeála a roghnú san eagarthóir (`billing_start`, formáid `YYYY-MM-DD`). Athdhéantar an tréimhse gach dhá mhí dhéag; déantar 28 Feabhra de 29 Feabhra i mbliain nach bliain bhisigh í. Taispeántar réamhaisnéis na tréimhse sa réamhaisnéis costais. Sa mhód íocaíochta taispeántar aisíocaíocht nó íocaíocht bhreise mheasta agus íocaíocht mhíosúil mholta (an dóú cuid déag de na costais mheasta, slánaithe suas go dtí an t-aonad airgeadra is lú). Sa mhód buiséid taispeántar na costais mheasta amháin. Gan dáta, ní athraíonn an taispeáint.
+
+Níl réamhaisnéis ar fáil: teastaíonn trí lá críochnaithe ar a laghad agus staitisticí costais iomlána ó thús na tréimhse. Meastachán líneach ó laethanta críochnaithe; táille sheasta i gcomhréir leis an am. Glactar le dhá íocaíocht mhíosúla déag reatha sa mhód íocaíochta, ní le híocaíochtaí iarbhír.
+
 <details>
 <summary>Samplaí roghnacha YAML</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Tréimhse na táille: `day`, `month` nó `year`. Cineál buiséid: `payment` nó `budget`. Úsáidtear airgeadra Home Assistant má fhágtar folamh é. Is féidir `kostensensor` a úsáid do staitistic chostais saincheaptha. Tá cumraíochtaí reatha comhoiriúnach.

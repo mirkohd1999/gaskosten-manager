@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Controlla i costi e il budget e stima la spesa per il mese e l’anno solare.
 | Budget mensile del gas | Rata mensile o budget personalizzato con saldo e indicatore colorato. |
 | Quota fissa | Quota fissa giornaliera, mensile o annuale e costi registrati in Energia. |
 | Previsione dei costi | Previsioni mensili e annuali con saldo o superamento. |
+| Periodo di fatturazione | Costo stimato del periodo · Rimborso stimato / Conguaglio stimato da pagare · Rata mensile consigliata |
 | Dashboard | Editor grafico, temi chiaro e scuro, layout mobile. |
 | Lingue e valute | 42 codici lingua e valuta indipendente. |
 
@@ -87,6 +88,10 @@ Modifica una dashboard, aggiungi Gaskosten Manager e salva. Imposta rata o budge
 
 La previsione mensile usa la media dei costi di consumo dei giorni conclusi (almeno tre giorni completi), moltiplicata per i giorni del mese, più la quota fissa. La previsione annuale somma i mesi precedenti registrati e stima quelli rimanenti con tale media e le relative quote fisse. Il budget annuale è dodici volte quello mensile. Non vengono inventati dati mancanti; meteo, riscaldamento e tariffe possono incidere sui costi.
 
+Facoltativo: imposta la data di inizio fatturazione nell’editor (`billing_start`, formato `YYYY-MM-DD`). Il periodo si rinnova ogni dodici mesi; il 29 febbraio diventa il 28 negli anni non bisestili. La previsione di fatturazione appare nelle previsioni dei costi. In modalità rata mostra il rimborso o il conguaglio stimato e la rata consigliata (un dodicesimo del costo previsto, arrotondato per eccesso all’unità monetaria minima). In modalità budget mostra solo il costo previsto. Senza data la visualizzazione non cambia.
+
+Previsione non disponibile: servono almeno tre giorni conclusi e statistiche dei costi complete dall'inizio del periodo. Stima lineare dai giorni conclusi; quota fissa proporzionale. La modalità rate presume dodici rate mensili attuali, non i pagamenti effettivi.
+
 <details>
 <summary>Esempi YAML facoltativi</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Periodo della quota fissa: `day`, `month` o `year`. Tipo di `budget`: `payment` o `budget`. Una valuta vuota usa quella di Home Assistant. `kostensensor` indica una statistica dei costi personalizzata. Le configurazioni esistenti sono compatibili.

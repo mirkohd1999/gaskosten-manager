@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Stebėkite vartojimą ir biudžetą bei įvertinkite mėnesio ir kalendorinių m
 | Mėnesio dujų biudžetas | Mėnesio avansas arba savas biudžetas su likučiu ir spalviniu indikatoriumi. |
 | Fiksuotas mokestis | Fiksuotas dienos, mėnesio ar metų mokestis ir įrašytos Energijos skydelio išlaidos. |
 | Išlaidų prognozė | Mėnesio ir metų prognozės su biudžeto likučiu arba viršijimu. |
+| Atsiskaitymo laikotarpis | Numatomos laikotarpio išlaidos · Numatoma grąžintina suma / Numatoma priemoka · Rekomenduojama mėnesio įmoka |
 | Skydelis | Grafinis redaktorius, šviesi ir tamsi tema, mobilus vaizdas. |
 | Kalbos ir valiutos | 42 kalbų kodai ir nepriklausomas valiutos pasirinkimas. |
 
@@ -87,6 +88,10 @@ Redaguokite skydelį, pridėkite Gaskosten Manager ir išsaugokite. Nustatykite 
 
 Mėnesio prognozė daugina užbaigtų dienų (bent trijų pilnų dienų) vidutines vartojimo išlaidas iš mėnesio dienų skaičiaus ir prideda fiksuotą mokestį. Metų prognozė sumuoja įrašytus ankstesnius mėnesius ir įvertina likusius pagal tą vidurkį ir atitinkamus mokesčius. Metų biudžetas yra dvylika mėnesio biudžetų. Trūkstami duomenys neišgalvojami; orai, šildymo sezonas ir tarifai gali keisti išlaidas.
 
+Pasirinktinai redaktoriuje nustatykite atsiskaitymo pradžios datą (`billing_start`, formatas `YYYY-MM-DD`). Laikotarpis kartojasi kas dvylika mėnesių; vasario 29 d. nekeliamaisiais metais tampa vasario 28 d. Atsiskaitymo prognozė rodoma išlaidų prognozėje. Įmokų režimu rodoma numatoma grąžintina suma arba priemoka ir rekomenduojama mėnesio įmoka (dvyliktoji numatomų išlaidų dalis, suapvalinta į didesnę pusę iki mažiausio valiutos vieneto). Biudžeto režimu rodomos tik numatomos išlaidos. Be datos rodinys nesikeičia.
+
+Prognozės nėra: reikia bent trijų pasibaigusių dienų ir išsamios išlaidų statistikos nuo laikotarpio pradžios. Tiesinis įvertis pagal pasibaigusias dienas; fiksuotas mokestis proporcingas laikui. Įmokų režimas numato dvylika dabartinių mėnesio įmokų, ne faktinius mokėjimus.
+
 <details>
 <summary>Neprivalomi YAML pavyzdžiai</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Fiksuoto mokesčio laikotarpis: `day`, `month` arba `year`. Biudžeto tipas: `payment` arba `budget`. Tuščia valiuta naudoja Home Assistant valiutą. `kostensensor` leidžia nurodyti pasirinktą išlaidų statistiką. Esama konfigūracija suderinama.

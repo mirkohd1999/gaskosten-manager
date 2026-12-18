@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.0
+- Added optional recurring annual billing period in the visual card editor, aligned with Stromkosten Manager.
+- Within Cost forecast: estimated billing costs, refund or additional payment, and suggested monthly payment in payment mode; budget mode shows billing costs only.
+- Added billing labels for all 42 language codes, updated all 24 EU README versions and expanded tests.
+
 ## v1.1.1
 - Added calendar-year cost and budget forecasts alongside the existing monthly projection, using recorded preceding months and the current daily average.
 - Updated all 42 language codes, documentation, preview and annual calculation tests.

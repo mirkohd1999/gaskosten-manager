@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Sekojiet patēriņam un budžetam un novērtējiet mēneša un kalendārā gada 
 | Mēneša gāzes budžets | Mēneša avanss vai savs budžets ar atlikumu un krāsu indikatoru. |
 | Fiksētā maksa | Dienas, mēneša vai gada fiksētā maksa un Enerģijas panelī reģistrētās izmaksas. |
 | Izmaksu prognoze | Mēneša un gada prognoze ar budžeta atlikumu vai pārsniegumu. |
+| Norēķinu periods | Paredzamās perioda izmaksas · Paredzamā atmaksa / Paredzamā piemaksa · Ieteicamais mēneša maksājums |
 | Informācijas panelis | Grafisks redaktors, gaišs un tumšs motīvs, mobilais skats. |
 | Valodas un valūtas | 42 valodu kodi un neatkarīga valūtas izvēle. |
 
@@ -87,6 +88,10 @@ Rediģējiet paneli, pievienojiet Gaskosten Manager un saglabājiet. Iestatiet m
 
 Mēneša prognoze reizina pabeigto dienu (vismaz trīs pilnu dienu) vidējās patēriņa izmaksas ar mēneša dienu skaitu un pieskaita fiksēto maksu. Gada prognoze summē reģistrētos iepriekšējos mēnešus un aprēķina atlikušos ar šo vidējo un atbilstošajām maksām. Gada budžets ir divpadsmit mēneša budžeti. Trūkstošie dati netiek izdomāti; laikapstākļi, apkures sezona un tarifi var mainīt izmaksas.
 
+Pēc izvēles redaktorā iestatiet norēķinu sākuma datumu (`billing_start`, formāts `YYYY-MM-DD`). Periods atkārtojas ik pēc divpadsmit mēnešiem; 29. februāris negaros gados kļūst par 28. februāri. Norēķinu prognoze redzama izmaksu prognozē. Maksājumu režīmā tiek rādīta paredzamā atmaksa vai piemaksa un ieteicamais mēneša maksājums (divpadsmitā daļa no paredzamajām izmaksām, noapaļota uz augšu līdz mazākajai valūtas vienībai). Budžeta režīmā redzamas tikai paredzamās izmaksas. Bez datuma skats nemainās.
+
+Prognoze nav pieejama: nepieciešamas vismaz trīs pabeigtas dienas un pilnīga izmaksu statistika no perioda sākuma. Lineāra aplēse no pabeigtajām dienām; fiksētā maksa proporcionāla laikam. Maksājumu režīmā pieņem divpadsmit pašreizējos mēneša maksājumus, ne faktiskos maksājumus.
+
 <details>
 <summary>Neobligāti YAML piemēri</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Fiksētās maksas periods: `day`, `month` vai `year`. Budžeta veids: `payment` vai `budget`. Tukša valūta izmanto Home Assistant valūtu. `kostensensor` ļauj norādīt pielāgotu izmaksu statistiku. Esošās konfigurācijas paliek saderīgas.

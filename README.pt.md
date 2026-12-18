@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Acompanha o consumo e o orçamento e estima os custos do mês e do ano civil.
 | Orçamento mensal de gás | Pagamento mensal ou orçamento próprio, saldo e indicador colorido. |
 | Taxa fixa | Taxa fixa diária, mensal ou anual e custos registados no painel Energia. |
 | Previsão de custos | Previsões mensal e anual com saldo ou excesso. |
+| Período de faturação | Custo estimado da faturação · Reembolso estimado / Pagamento adicional estimado · Prestação mensal recomendada |
 | Painel | Editor gráfico, temas claro e escuro, visualização móvel. |
 | Idiomas e moedas | 42 códigos de idioma e moeda independente. |
 
@@ -87,6 +88,10 @@ Edita um painel, adiciona Gaskosten Manager e guarda. Define pagamento ou orçam
 
 A previsão mensal usa a média dos custos de consumo dos dias concluídos (pelo menos três completos), multiplicada pelos dias do mês, mais a taxa fixa. A anual soma os meses anteriores registados e estima os restantes com essa média e respetivas taxas fixas. O orçamento anual é doze vezes o mensal. Não são inventados dados em falta; o clima, a estação de aquecimento e as tarifas podem alterar os custos.
 
+Opcionalmente, define a data de início da faturação no editor (`billing_start`, formato `YYYY-MM-DD`). O período repete-se a cada doze meses; 29 de fevereiro passa a 28 nos anos não bissextos. A previsão de faturação aparece na previsão de custos. No modo de prestações apresenta o reembolso ou pagamento adicional estimado e a prestação recomendada (um duodécimo do custo previsto, arredondado para cima à unidade monetária mínima). No modo orçamento mostra apenas os custos estimados. Sem data, a apresentação não muda.
+
+Previsão indisponível: são necessários pelo menos três dias completos e estatísticas de custos completas desde o início da faturação. Estimativa linear dos dias completos; encargo fixo proporcional. O modo de prestações assume doze prestações mensais atuais, não pagamentos reais.
+
 <details>
 <summary>Exemplos YAML opcionais</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Período da taxa fixa: `day`, `month` ou `year`. Tipo de orçamento: `payment` ou `budget`. Uma moeda vazia usa a moeda do Home Assistant. `kostensensor` permite indicar uma estatística personalizada. As configurações existentes são compatíveis.

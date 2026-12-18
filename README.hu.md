@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Kövesd a fogyasztást és a keretet, és becsüld meg a havi és naptári éves
 | Havi gázkeret | Havi részlet vagy saját keret maradvánnyal és színes jelzővel. |
 | Alapdíj | Napi, havi vagy éves alapdíj és az Energia irányítópulton rögzített költségek. |
 | Költség-előrejelzés | Havi és éves előrejelzés várható maradvánnyal vagy túllépéssel. |
+| Elszámolási időszak | Becsült elszámolási költség · Becsült visszatérítés / Becsült pótlólagos fizetés · Javasolt havi részlet |
 | Irányítópult | Grafikus szerkesztő, világos és sötét téma, mobilnézet. |
 | Nyelvek és pénznemek | 42 nyelvi kód és független pénznemválasztás. |
 
@@ -87,6 +88,10 @@ Szerkeszd az irányítópultot, add hozzá a Gaskosten Managert és mentsd. Áll
 
 A havi előrejelzés a lezárt napok (legalább három teljes nap) átlagos fogyasztási költségét megszorozza a hónap napjainak számával, és hozzáadja az alapdíjat. Az éves a rögzített korábbi hónapokat összegzi, a fennmaradókat pedig az átlag és a megfelelő alapdíjak alapján becsüli. Az éves keret tizenkét havi keret. A hiányzó adatok nem helyettesíthetők kitalált értékekkel; időjárás, fűtési szezon és tarifák módosíthatják a költségeket.
 
+Opcionálisan állítsd be az elszámolás kezdődátumát a szerkesztőben (`billing_start`, `YYYY-MM-DD` formátum). Az időszak tizenkét havonta ismétlődik; február 29. nem szökőévben február 28. lesz. Az elszámolási előrejelzés a költség-előrejelzés alatt jelenik meg. A részletfizetési mód mutatja a becsült visszatérítést vagy pótlólagos fizetést és a javasolt havi részletet (a becsült költség tizenketted része, felfelé kerekítve a legkisebb pénzegységre). A keretmód csak a becsült költségeket mutatja. Dátum nélkül a nézet változatlan.
+
+Nincs előrejelzés: legalább három lezárt nap és teljes költségstatisztika szükséges az időszak kezdetétől. Lineáris becslés a lezárt napokból; az alapdíj időarányos. A részletfizetési mód tizenkét jelenlegi havi részlettel számol, nem tényleges befizetésekkel.
+
 <details>
 <summary>Választható YAML-példák</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Alapdíj időszaka: `day`, `month` vagy `year`. Kerettípus: `payment` vagy `budget`. Üres pénznem a Home Assistant pénznemét használja. A `kostensensor` egyéni költségstatisztikát jelölhet ki. A meglévő konfigurációk kompatibilisek.

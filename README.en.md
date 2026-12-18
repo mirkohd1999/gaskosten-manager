@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -38,7 +38,7 @@ Keep track of your gas usage and budget and estimate gas costs for the current m
 | Gas costs | Today's costs, monthly total costs and up to twelve months with available statistics |
 | Budget | Monthly payment or custom gas budget, remaining budget and color-coded indicator |
 | Gas tariff | Daily, monthly or annual fixed fee; recorded costs from the Energy dashboard |
-| Forecast | Estimated monthly and annual costs and expected remaining budget or overrun |
+| Forecast | Estimated monthly and annual costs, remaining budget, and optional annual billing period with refund, additional payment and suggested monthly payment |
 | Dashboard | Visual card editor, light and dark themes, compact smartphone layout |
 | Languages | Automatic language selection with 42 language codes and independent currency selection |
 
@@ -99,6 +99,8 @@ Choose the monthly payment or budget, fixed fee and its period, and currency in 
 
 The expandable cost forecast is enabled by default. It requires at least three completed days of complete cost data in the current month and excludes today's incomplete data. The annual forecast additionally requires recorded costs for all preceding months of the calendar year. The annual budget is twelve times the current monthly budget.
 
+Optionally set **Billing start** in the card editor. The billing period repeats automatically every twelve months; February 29 becomes February 28 in non-leap years. The additional billing forecast appears under **Cost forecast**. Payment mode shows the estimated refund or additional payment and suggested monthly payment. Budget mode shows only projected billing costs. No start date leaves the display unchanged.
+
 <details>
 <summary>Optional YAML examples</summary>
 
@@ -110,9 +112,10 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
-Fixed fee period: `day`, `month` or `year`. Budget type: `payment` or `budget`. An empty currency uses Home Assistant's currency. Existing configurations remain compatible. Optionally use `kostensensor` to select a custom cost statistic.
+Fixed fee period: `day`, `month` or `year`. Budget type: `payment` or `budget`. An empty currency uses Home Assistant's currency. Existing configurations remain compatible. Optional `billing_start` accepts a date formatted as `YYYY-MM-DD`. Optionally use `kostensensor` to select a custom cost statistic.
 
 For manual YAML resource management:
 
@@ -145,6 +148,7 @@ Total costs are recorded gas usage costs plus the fixed fee. Do not include the 
 - The consumption budget is the monthly budget minus the monthly fixed fee.
 - The monthly forecast multiplies the average usage cost of all completed days by the days in the month and adds the monthly fixed fee. The difference from the payment is the estimated remaining budget or overrun.
 - The annual forecast adds recorded usage costs from completed preceding months to the estimated usage costs of the current and remaining months, using the current daily average. Fixed fees are included for each calendar month; the annual budget equals twelve monthly budgets.
+- The billing forecast requires at least three completed days and complete daily cost statistics since the start of the active billing period. The fixed fee is prorated. It assumes twelve payments at the current monthly amount; actual payments and previous changes are not known. The suggested payment is one twelfth of projected billing costs, rounded up to the smallest currency unit, with a minimum of zero.
 - Forecasts are not gas bills. Actual costs may vary considerably depending on weather, tariffs and usage.
 - Historical fixed fees use current configuration. The tariff must match the sensor unit: a volume meter (m³) with a tariff per kWh may need prior conversion using calorific value and conversion factor.
 - Statistics refresh approximately every five minutes. Recorder data may be delayed.
@@ -172,6 +176,7 @@ Unsupported languages fall back to English. Translations are checked for complet
 | No gas costs | Check gas usage and cost configuration in the Energy dashboard |
 | No forecast | Check complete gas cost statistics for at least three completed days this month |
 | No annual forecast | Check cost statistics for preceding completed months |
+| No billing forecast | Check the start date and complete daily statistics since billing began |
 | Incorrect currency or amount | Check currency, gas tariff, sensor units and fixed fee |
 
 ## Updates and support

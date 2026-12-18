@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Controla el consumo y el presupuesto y estima los costes del mes y del año natu
 | Presupuesto mensual de gas | Cuota mensual o presupuesto propio con saldo e indicador de color. |
 | Cuota fija | Cuota fija diaria, mensual o anual y costes registrados en Energía. |
 | Previsión de costes | Previsiones mensual y anual con saldo previsto o exceso. |
+| Período de facturación | Coste estimado de facturación · Reembolso estimado / Pago adicional estimado · Cuota mensual recomendada |
 | Panel | Editor gráfico, temas claro y oscuro y diseño móvil. |
 | Idiomas y monedas | 42 códigos de idioma y moneda independiente. |
 
@@ -87,6 +88,10 @@ Edita un panel, añade la tarjeta Gaskosten Manager y guárdala. Configura la cu
 
 La previsión mensual usa la media de los costes de consumo de los días terminados (mínimo tres días completos), multiplicada por los días del mes, más la cuota fija. La anual suma los costes registrados de los meses anteriores y estima los restantes con esa media y sus cuotas fijas. El presupuesto anual es doce veces el mensual. No se inventan datos ausentes; el clima, la calefacción y los cambios de tarifa pueden alterar los costes.
 
+Opcional: elige la fecha de inicio de facturación en el editor (`billing_start`, formato `YYYY-MM-DD`). El período se renueva cada doce meses; el 29 de febrero pasa al 28 en años no bisiestos. La previsión aparece en la previsión de costes. En el modo de cuotas muestra el reembolso o pago adicional estimado y la cuota recomendada (una doceava parte del coste previsto, redondeada al alza a la unidad monetaria mínima). En modo presupuesto solo muestra el coste estimado. Sin fecha no cambia la pantalla.
+
+Previsión no disponible: se requieren al menos tres días completos y estadísticas de costes completas desde el inicio de la facturación. Estimación lineal de los días completos; cuota fija prorrateada. El modo de cuotas supone doce cuotas mensuales actuales, no pagos reales.
+
 <details>
 <summary>Ejemplos YAML opcionales</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Periodo de cuota fija: `day`, `month` o `year`. Tipo de presupuesto: `payment` o `budget`. Una moneda vacía utiliza la de Home Assistant. `kostensensor` permite indicar una estadística de coste personalizada. Se mantienen las configuraciones existentes.

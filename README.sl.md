@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Spremljajte porabo in proračun ter ocenite stroške meseca in koledarskega leta
 | Mesečni proračun za plin | Mesečna akontacija ali lasten proračun s preostankom in barvnim kazalnikom. |
 | Fiksna pristojbina | Dnevna, mesečna ali letna fiksna pristojbina ter zabeleženi stroški iz Energije. |
 | Napoved stroškov | Mesečna in letna napoved s preostankom ali prekoračitvijo. |
+| Obračunsko obdobje | Ocenjeni stroški obračuna · Ocenjeno vračilo / Ocenjeno doplačilo · Priporočeni mesečni obrok |
 | Nadzorna plošča | Grafični urejevalnik, svetla in temna tema ter mobilni prikaz. |
 | Jeziki in valute | 42 jezikovnih kod in neodvisna izbira valute. |
 
@@ -87,6 +88,10 @@ Uredite nadzorno ploščo, dodajte Gaskosten Manager in shranite. Nastavite akon
 
 Mesečna napoved pomnoži povprečni strošek porabe zaključenih dni (najmanj tri polne dni) s številom dni meseca in prišteje fiksno pristojbino. Letna sešteje zabeležene prejšnje mesece in oceni preostale s tem povprečjem in ustreznimi pristojbinami. Letni proračun je dvanajst mesečnih proračunov. Manjkajoči podatki se ne izmišljajo; vreme, ogrevalna sezona in tarife lahko spremenijo stroške.
 
+Po želji v urejevalniku nastavite datum začetka obračuna (`billing_start`, oblika `YYYY-MM-DD`). Obdobje se ponavlja vsakih dvanajst mesecev; 29. februar v neprestopnem letu postane 28. februar. Napoved obračuna se prikaže v napovedi stroškov. Način obrokov prikaže ocenjeno vračilo ali doplačilo in priporočeni mesečni obrok (dvanajstina ocenjenih stroškov, zaokrožena navzgor na najmanjšo denarno enoto). Način proračuna prikaže le ocenjene stroške. Brez datuma se prikaz ne spremeni.
+
+Napoved ni na voljo: potrebni so vsaj trije zaključeni dnevi in popolna statistika stroškov od začetka obdobja. Linearna ocena iz zaključenih dni; sorazmerni fiksni stroški. Način obrokov predvideva dvanajst trenutnih mesečnih obrokov, ne dejanskih plačil.
+
 <details>
 <summary>Neobvezni primeri YAML</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Obdobje pristojbine: `day`, `month` ali `year`. Vrsta proračuna: `payment` ali `budget`. Prazna valuta uporabi valuto Home Assistant. `kostensensor` omogoča lastno statistiko stroškov. Obstoječe konfiguracije ostajajo združljive.

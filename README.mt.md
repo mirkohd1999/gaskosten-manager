@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Segwi l-konsum u l-baġit u stima l-ispejjeż tax-xahar u tas-sena kalendarja.
 | Baġit mensili tal-gass | Ħlas mensili jew baġit personalizzat b’bilanċ u indikatur bil-kulur. |
 | Tariffa fissa | Tariffa fissa ta’ kuljum, mensili jew annwali u spejjeż irreġistrati fid-dashboard tal-Enerġija. |
 | Tbassir tal-ispejjeż | Tbassir mensili u annwali bil-bilanċ jew qbiż tal-baġit. |
+| Perjodu tal-kont | Spiża stmata tal-perjodu · Rifużjoni stmata / Ħlas addizzjonali stmat · Ħlas fix-xahar rakkomandat |
 | Dashboard | Editur grafiku, temi ċari u skuri u wiri fuq il-mowbajl. |
 | Lingwi u muniti | 42 kodiċi tal-lingwa u għażla indipendenti tal-munita. |
 
@@ -87,6 +88,10 @@ Editja dashboard, żid Gaskosten Manager u ssejvja. Issettja l-ħlas jew il-baġ
 
 It-tbassir mensili jimmultiplika l-medja tal-ispejjeż tal-konsum tal-ġranet kompluti (mill-inqas tlett ijiem sħaħ) bl-għadd ta’ jiem fix-xahar u jżid it-tariffa fissa. It-tbassir annwali jgħodd ix-xhur preċedenti rreġistrati u jistma dawk li fadal b’dik il-medja u t-tariffi applikabbli. Il-baġit annwali huwa tnax-il baġit mensili. Data nieqsa ma tiġix ivvintata; it-temp, l-istaġun tat-tisħin u t-tariffi jistgħu jbiddlu l-ispejjeż.
 
+B’mod fakultattiv issettja d-data tal-bidu tal-perjodu tal-kont fl-editur (`billing_start`, format `YYYY-MM-DD`). Il-perjodu jirrepeti ruħu kull tnax-il xahar; id-29 ta’ Frar isir it-28 fi snin mhux biżestili. It-tbassir tal-kont jidher taħt it-tbassir tal-ispejjeż. Il-modalità tal-ħlas turi rifużjoni jew ħlas addizzjonali stmat u l-ħlas mensili rakkomandat (parti minn tnax-il parti tal-ispiża stmata, imqarrba ’l fuq għall-iżgħar unità tal-munita). Il-modalità tal-baġit turi biss l-ispejjeż stmati. Mingħajr data l-wiri ma jinbidilx.
+
+Tbassir mhux disponibbli: huma meħtieġa mill-inqas tlett ijiem kompluti u statistika sħiħa tal-ispejjeż mill-bidu tal-perjodu. Stima lineari mill-jiem kompluti; tariffa fissa proporzjonali għaż-żmien. Il-modalità tal-ħlas tassumi tnax-il ħlas fix-xahar attwali, mhux ħlasijiet reali.
+
 <details>
 <summary>Eżempji YAML fakultattivi</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Perjodu tat-tariffa fissa: `day`, `month` jew `year`. Tip ta’ baġit: `payment` jew `budget`. Munita vojta tuża l-munita ta’ Home Assistant. `kostensensor` jista’ jindika statistika personalizzata tal-ispejjeż. Il-konfigurazzjonijiet eżistenti jibqgħu kompatibbli.

@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Sledujte spotřebu a rozpočet a odhadujte náklady na měsíc a kalendářní r
 | Měsíční rozpočet na plyn | Měsíční záloha nebo vlastní rozpočet se zůstatkem a barevným ukazatelem. |
 | Stálý poplatek | Denní, měsíční nebo roční stálý poplatek a zaznamenané náklady z Energie. |
 | Prognóza nákladů | Měsíční a roční odhad se zůstatkem nebo překročením. |
+| Zúčtovací období | Odhadované náklady za období · Odhadovaný přeplatek / Odhadovaný nedoplatek · Doporučená měsíční záloha |
 | Nástěnka | Grafický editor, světlý a tmavý motiv, mobilní zobrazení. |
 | Jazyky a měny | 42 jazykových kódů a samostatná měna. |
 
@@ -87,6 +88,10 @@ Upravte nástěnku, přidejte Gaskosten Manager a uložte. Nastavte zálohu nebo
 
 Měsíční prognóza násobí průměr nákladů na spotřebu z ukončených dní (nejméně tři celé dny) počtem dní v měsíci a přičítá stálý poplatek. Roční prognóza sčítá zaznamenané předchozí měsíce a odhaduje zbývající pomocí průměru a příslušných poplatků. Roční rozpočet je dvanáctinásobek měsíčního. Chybějící údaje se nevymýšlejí; počasí, topná sezóna a tarify mohou náklady změnit.
 
+Volitelně nastavte v editoru datum začátku zúčtování (`billing_start`, formát `YYYY-MM-DD`). Období se opakuje každých dvanáct měsíců; 29. únor se v nepřestupném roce změní na 28. únor. Prognóza zúčtování je v prognóze nákladů. V režimu záloh ukazuje odhad přeplatku nebo nedoplatku a doporučenou zálohu (dvanáctina odhadovaných nákladů zaokrouhlená nahoru na nejmenší jednotku měny). V režimu rozpočtu zobrazuje pouze odhad nákladů. Bez data se zobrazení nemění.
+
+Prognóza není dostupná: jsou nutné alespoň tři dokončené dny a úplné statistiky nákladů od začátku období. Lineární odhad z dokončených dnů; pevný poplatek poměrně podle času. Režim záloh předpokládá dvanáct současných měsíčních záloh, nikoli skutečné platby.
+
 <details>
 <summary>Volitelné příklady YAML</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Období poplatku: `day`, `month` nebo `year`. Typ rozpočtu: `payment` nebo `budget`. Prázdná měna převezme měnu Home Assistant. `kostensensor` umožňuje vlastní statistiku nákladů. Stávající konfigurace zůstávají kompatibilní.

@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Volg verbruik en budget en schat de kosten voor de maand en het kalenderjaar.
 | Maandelijks gasbudget | Maandelijks voorschot of eigen budget met restbedrag en kleurindicator. |
 | Vaste kosten | Vaste kosten per dag, maand of jaar en geregistreerde kosten uit Energie. |
 | Kostenprognose | Maand- en jaarprognose met resterend budget of overschrijding. |
+| Afrekenperiode | Geschatte afrekenkosten · Geschatte terugbetaling / Geschatte bijbetaling · Aanbevolen maandbedrag |
 | Dashboard | Grafische editor, lichte en donkere thema’s en mobiel ontwerp. |
 | Talen en valuta’s | 42 taalcodes en onafhankelijke valuta. |
 
@@ -87,6 +88,10 @@ Bewerk een dashboard, voeg Gaskosten Manager toe en sla op. Stel voorschot of ma
 
 De maandprognose gebruikt de gemiddelde verbruikskosten van voltooide dagen (minstens drie volledige dagen), maal het aantal dagen in de maand, plus de vaste kosten. De jaarprognose telt geregistreerde eerdere maanden op en schat de resterende maanden met dit gemiddelde en hun vaste kosten. Het jaarbudget is twaalf maandbudgetten. Ontbrekende gegevens worden niet verzonnen; weer, stookseizoen en tarieven kunnen kosten veranderen.
 
+Optioneel: stel de begindatum van de afrekenperiode in de editor in (`billing_start`, formaat `YYYY-MM-DD`). De periode wordt elke twaalf maanden herhaald; 29 februari wordt 28 februari in niet-schrikkeljaren. De afrekenprognose staat onder Kostenprognose. In de voorschotmodus toont deze de geschatte terug- of bijbetaling en het aanbevolen maandbedrag (een twaalfde van de geraamde kosten, naar boven afgerond op de kleinste valuta-eenheid). In budgetmodus worden alleen de geraamde kosten getoond. Zonder datum verandert de weergave niet.
+
+Geen prognose: minimaal drie voltooide dagen en volledige kostenstatistieken vanaf het begin van de afrekenperiode zijn vereist. Lineaire schatting op basis van voltooide dagen; vaste kosten naar rato. De voorschotmodus gaat uit van twaalf huidige maandbedragen, niet van werkelijke betalingen.
+
 <details>
 <summary>Optionele YAML-voorbeelden</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Periode vaste kosten: `day`, `month` of `year`. Budgettype: `payment` of `budget`. Een lege valuta gebruikt Home Assistant. `kostensensor` kan een aangepaste kostenstatistiek aanwijzen. Bestaande configuraties blijven compatibel.

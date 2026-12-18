@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Urmărește consumul și bugetul și estimează costurile lunii și anului calen
 | Buget lunar pentru gaz | Avans lunar sau buget propriu cu sold și indicator colorat. |
 | Taxă fixă | Taxă fixă zilnică, lunară sau anuală și costuri înregistrate în tabloul Energie. |
 | Prognoză a costurilor | Prognoze lunare și anuale, sold estimat sau depășire. |
+| Perioadă de facturare | Cost estimat al perioadei · Rambursare estimată / Plată suplimentară estimată · Rată lunară recomandată |
 | Tablou de bord | Editor grafic, teme luminoase și întunecate, afișare mobilă. |
 | Limbi și monede | 42 de coduri de limbă și alegerea independentă a monedei. |
 
@@ -87,6 +88,10 @@ Editează un tablou, adaugă Gaskosten Manager și salvează. Setează avansul s
 
 Prognoza lunară înmulțește costul mediu de consum al zilelor încheiate (cel puțin trei zile complete) cu numărul de zile din lună și adaugă taxa fixă. Cea anuală însumează lunile anterioare înregistrate și estimează lunile rămase cu această medie și taxele corespunzătoare. Bugetul anual este de douăsprezece ori bugetul lunar. Datele lipsă nu sunt inventate; vremea, sezonul de încălzire și tarifele pot modifica cheltuielile.
 
+Opțional setează data de început a facturării în editor (`billing_start`, format `YYYY-MM-DD`). Perioada se repetă la fiecare douăsprezece luni; 29 februarie devine 28 februarie în anii nebisecți. Prognoza de facturare apare în prognoza costurilor. Modul ratelor afișează rambursarea sau plata suplimentară estimată și rata lunară recomandată (o doisprezecime din costul estimat, rotunjită în sus la cea mai mică unitate monetară). Modul buget afișează numai costurile estimate. Fără dată, afișarea nu se schimbă.
+
+Prognoză indisponibilă: sunt necesare cel puțin trei zile încheiate și statistici complete ale costurilor de la începutul perioadei. Estimare liniară din zilele încheiate; tarif fix proporțional. Modul ratelor presupune douăsprezece rate lunare actuale, nu plăți efective.
+
 <details>
 <summary>Exemple YAML opționale</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Perioada taxei fixe: `day`, `month` sau `year`. Tipul bugetului: `payment` sau `budget`. Moneda necompletată folosește moneda Home Assistant. `kostensensor` poate indica o statistică de cost personalizată. Configurațiile existente rămân compatibile.

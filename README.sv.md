@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Följ förbrukning och budget och uppskatta månadens och kalenderårets kostnad
 | Månadsbudget för gas | Månadsbetalning eller egen budget med återstående belopp och färgindikator. |
 | Fast avgift | Fast avgift per dag, månad eller år och registrerade kostnader från Energi. |
 | Kostnadsprognos | Månads- och årsprognos med återstående budget eller överskridande. |
+| Avräkningsperiod | Beräknad kostnad för perioden · Beräknad återbetalning / Beräknad tilläggsbetalning · Rekommenderad månadsbetalning |
 | Dashboard | Grafisk redigerare, ljusa och mörka teman, mobilvy. |
 | Språk och valutor | 42 språkkoder och oberoende valutaval. |
 
@@ -87,6 +88,10 @@ Redigera en dashboard, lägg till Gaskosten Manager och spara. Ställ in månads
 
 Månadsprognosen använder genomsnittet av förbrukningskostnader för avslutade dagar (minst tre hela dagar), multiplicerat med månadens dagar, plus fast avgift. Årsprognosen summerar tidigare registrerade månader och uppskattar återstående med samma genomsnitt och avgifter. Årsbudgeten är tolv månadsbudgetar. Saknade data ersätts inte; väder, uppvärmningssäsong och taxor påverkar kostnaderna.
 
+Ange valfritt startdatum för avräkning i redigeraren (`billing_start`, format `YYYY-MM-DD`). Perioden upprepas var tolfte månad; 29 februari blir 28 februari under år som inte är skottår. Avräkningsprognosen visas under kostnadsprognosen. Betalningsläget visar beräknad åter- eller tilläggsbetalning och rekommenderad månadsbetalning (en tolftedel av beräknade kostnader, avrundad uppåt till minsta valutaenhet). Budgetläget visar endast beräknade kostnader. Utan datum ändras inte vyn.
+
+Ingen prognos: minst tre avslutade dagar och fullständig kostnadsstatistik från periodens början krävs. Linjär uppskattning från avslutade dagar; fast avgift proportionellt. Betalningsläget antar tolv aktuella månadsbetalningar, inte faktiska betalningar.
+
 <details>
 <summary>Valfria YAML-exempel</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Period för fast avgift: `day`, `month` eller `year`. Budgettyp: `payment` eller `budget`. Tom valuta använder Home Assistants valuta. `kostensensor` kan ange egen kostnadsstatistik. Befintliga konfigurationer är kompatibla.

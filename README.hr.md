@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Pratite potrošnju i proračun te procijenite troškove za mjesec i kalendarsku 
 | Mjesečni proračun za plin | Mjesečna akontacija ili vlastiti proračun s preostalim iznosom i pokazateljem u boji. |
 | Fiksna naknada | Fiksna dnevna, mjesečna ili godišnja naknada i zabilježeni troškovi iz Energije. |
 | Prognoza troškova | Mjesečna i godišnja prognoza s preostalim proračunom ili prekoračenjem. |
+| Obračunsko razdoblje | Procijenjeni troškovi obračuna · Procijenjeni povrat / Procijenjena nadoplata · Preporučeni mjesečni predujam |
 | Nadzorna ploča | Grafički uređivač, svijetla i tamna tema, mobilni prikaz. |
 | Jezici i valute | 42 jezična koda i neovisan odabir valute. |
 
@@ -87,6 +88,10 @@ Uredite nadzornu ploču, dodajte Gaskosten Manager i spremite. Postavite akontac
 
 Mjesečna prognoza koristi prosječan trošak potrošnje završenih dana (najmanje tri puna dana), pomnožen s danima mjeseca, uz fiksnu naknadu. Godišnja zbraja evidentirane prethodne mjesece i procjenjuje preostale tim prosjekom i naknadama. Godišnji proračun je dvanaest mjesečnih proračuna. Podaci koji nedostaju ne izmišljaju se; vrijeme, sezona grijanja i tarife mogu promijeniti troškove.
 
+Po želji postavite datum početka obračuna u uređivaču (`billing_start`, format `YYYY-MM-DD`). Razdoblje se ponavlja svakih dvanaest mjeseci; 29. veljače postaje 28. veljače u neprijestupnoj godini. Prognoza obračuna nalazi se pod prognozom troškova. Način predujma prikazuje procijenjeni povrat ili nadoplatu i preporučeni mjesečni predujam (dvanaestinu procijenjenog troška, zaokruženu naviše na najmanju novčanu jedinicu). Proračunski način prikazuje samo procijenjene troškove. Bez datuma prikaz se ne mijenja.
+
+Prognoza nije dostupna: potrebna su najmanje tri završena dana i potpuna statistika troškova od početka razdoblja. Linearna procjena iz završenih dana; fiksna naknada razmjerna vremenu. Način predujma pretpostavlja dvanaest trenutačnih mjesečnih predujmova, ne stvarne uplate.
+
 <details>
 <summary>Neobavezni YAML primjeri</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Razdoblje naknade: `day`, `month` ili `year`. Vrsta proračuna: `payment` ili `budget`. Prazna valuta preuzima valutu Home Assistanta. `kostensensor` može odabrati vlastitu statistiku troškova. Postojeće postavke ostaju kompatibilne.

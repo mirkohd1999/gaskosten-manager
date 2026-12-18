@@ -1,4 +1,4 @@
-<!-- readme-translation-sha256: 771b771de39014ef29bf6fdca873e15bd48605f58c01a6187274d0ac91d423ef -->
+<!-- readme-translation-sha256: 3bd77587bbd8356601516c60f0e333b7c75f4d8764a5f5858db24306cbe69bb8 -->
 <!-- readme-languages:start -->
 [Deutsch](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Suomi](README.fi.md) · [Български](README.bg.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Malti](README.mt.md) · [Română](README.ro.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md)
 <!-- readme-languages:end -->
@@ -43,6 +43,7 @@ Seuraa kulutusta ja budjettia sekä arvioi kuukauden ja kalenterivuoden kustannu
 | Kuukausittainen kaasubudjetti | Kuukausierä tai oma budjetti, jäljellä oleva summa ja väri-ilmaisin. |
 | Kiinteä maksu | Kiinteä päivä-, kuukausi- tai vuosimaksu ja Energiasta tallennetut kustannukset. |
 | Kustannusennuste | Kuukausi- ja vuosiennuste sekä jäljellä oleva budjetti tai ylitys. |
+| Laskutuskausi | Arvioidut laskutuskauden kulut · Arvioitu palautus / Arvioitu lisämaksu · Suositeltu kuukausierä |
 | Kojelauta | Graafinen editori, vaalea ja tumma teema, mobiilinäkymä. |
 | Kielet ja valuutat | 42 kielikoodia ja erillinen valuutta. |
 
@@ -87,6 +88,10 @@ Muokkaa kojelautaa, lisää Gaskosten Manager ja tallenna. Aseta kuukausierä ta
 
 Kuukausiennuste kertoo päättyneiden päivien (vähintään kolme kokonaista päivää) keskimääräisen kulutusmaksun kuukauden päivien määrällä ja lisää kiinteän maksun. Vuosiennuste laskee toteutuneet edelliset kuukaudet yhteen ja arvioi loput samalla keskiarvolla ja kiinteillä maksuilla. Vuosibudjetti on 12 kuukausibudjettia. Puuttuvia tietoja ei keksitä; sää, lämmityskausi ja hinnat vaikuttavat kuluihin.
 
+Aseta halutessasi laskutuskauden aloituspäivä editorissa (`billing_start`, muoto `YYYY-MM-DD`). Kausi toistuu 12 kuukauden välein; karkauspäivä muuttuu muina vuosina 28. helmikuuksi. Laskutusennuste näkyy kustannusennusteessa. Maksutila näyttää arvioidun palautuksen tai lisämaksun sekä suositellun kuukausierän (kahdestoistaosa arvioiduista kuluista, pyöristettynä ylöspäin pienimpään valuuttayksikköön). Budjettitila näyttää vain arvioidut kulut. Ilman päivämäärää näkymä pysyy ennallaan.
+
+Ennustetta ei ole: tarvitaan vähintään kolme päättynyttä päivää ja kattavat kustannustilastot kauden alusta. Lineaarinen arvio päättyneistä päivistä; perusmaksu suhteutetaan aikaan. Maksutilassa oletetaan kaksitoista nykyistä kuukausierää, ei toteutuneita maksuja.
+
 <details>
 <summary>Valinnaiset YAML-esimerkit</summary>
 
@@ -98,6 +103,7 @@ grundpreis_zeitraum: month
 budget_typ: payment
 currency: EUR
 show_forecast: true
+# billing_start: "2026-07-14"
 ```
 
 Kiinteän maksun jakso: `day`, `month` tai `year`. Budjettityyppi: `payment` tai `budget`. Tyhjä valuutta käyttää Home Assistantin valuuttaa. `kostensensor` voi osoittaa oman kustannustilaston. Vanhat asetukset toimivat edelleen.
