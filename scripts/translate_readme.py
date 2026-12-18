@@ -265,15 +265,39 @@ def self_test():
     print("README structure and language checks passed.")
 
 
+def check_translations():
+    """Verify versioned translations without downloading any language models."""
+    source = canonical()
+    marker = signature(source)
+    for lang in LANGUAGES:
+        filename = "README.md" if lang == "de" else f"README.{lang}.md"
+        doc = (ROOT / filename).read_text(encoding="utf-8")
+        if NAVIGATION not in doc:
+            raise RuntimeError(f"Missing complete language navigation: {filename}")
+        if lang != "de" and not doc.startswith(marker + "\n"):
+            raise RuntimeError(f"Translation requires review after German README or generator change: {filename}")
+        if "type: custom:gaskosten-manager" not in doc or "show_forecast: true" not in doc:
+            raise RuntimeError(f"Missing card configuration example: {filename}")
+        if "docs/preview.svg" not in doc or "gaskosten-manager.js" not in doc:
+            raise RuntimeError(f"Missing preview or download reference: {filename}")
+        for linked in re.findall(r"\]\((README(?:\.[a-z]+)?\.md)\)", doc):
+            if not (ROOT / linked).is_file():
+                raise RuntimeError(f"Broken language link in {filename}: {linked}")
+    print(f"All {len(LANGUAGES)} README language versions are current and linked.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--lang", choices=[x for x in LANGUAGES if x != "de"])
     action.add_argument("--publish", action="store_true")
     action.add_argument("--self-test", action="store_true")
+    action.add_argument("--check-translations", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         self_test()
+    elif args.check_translations:
+        check_translations()
     elif args.publish:
         publish()
     else:
