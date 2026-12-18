@@ -1,75 +1,192 @@
-# 🔥 Gaskosten Manager - BETA
+<!-- readme-languages:start -->
+[Deutsch](README.md) · [English](README.en.md)
+<!-- readme-languages:end -->
 
-> **Experimentelle Beta – in Vorbereitung. Noch nicht zur Installation freigegeben.**
+# 🔥 Gaskosten Manager
 
-**Your gas costs at a glance – directly in Home Assistant.**
+**Deine Gaskosten auf einen Blick – direkt in Home Assistant.**
 
-[![Latest release](https://img.shields.io/github/v/release/mirkohd1999/gaskosten-manager)](https://github.com/mirkohd1999/gaskosten-manager/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![JavaScript validation](https://github.com/mirkohd1999/gaskosten-manager/actions/workflows/test.yml/badge.svg)](https://github.com/mirkohd1999/gaskosten-manager/actions/workflows/test.yml)
+Behalte deinen Gasverbrauch und dein Budget im Blick und schätze zukünftige Gaskosten für den laufenden Monat ab.
 
-<p align="center"><img src="docs/preview.svg" width="420" alt="Gaskosten Manager – illustrative dashboard preview"></p>
+[![Aktuelle Version](https://img.shields.io/github/v/release/mirkohd1999/gaskosten-manager?label=Version)](https://github.com/mirkohd1999/gaskosten-manager/releases/latest)
+[![Downloads gesamt](https://img.shields.io/github/downloads/mirkohd1999/gaskosten-manager/total?label=Downloads%20gesamt)](https://github.com/mirkohd1999/gaskosten-manager/releases)
+[![Downloads aktuelle Version](https://img.shields.io/github/downloads/mirkohd1999/gaskosten-manager/latest/total?label=Downloads%20aktuell)](https://github.com/mirkohd1999/gaskosten-manager/releases/latest)
+[![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-blue.svg)](LICENSE)
+[![JavaScript-Prüfung](https://github.com/mirkohd1999/gaskosten-manager/actions/workflows/test.yml/badge.svg)](https://github.com/mirkohd1999/gaskosten-manager/actions/workflows/test.yml)
+[![HACS-Prüfung](https://github.com/mirkohd1999/gaskosten-manager/actions/workflows/hacs.yml/badge.svg)](https://github.com/mirkohd1999/gaskosten-manager/actions/workflows/hacs.yml)
+![Sprachcodes: 42](https://img.shields.io/badge/Sprachcodes-42-blue)
 
-Gaskosten Manager ist eine mehrsprachige Dashboard-Karte für Home Assistant. Sie zeigt die aktuellen monatlichen Gaskosten inklusive Grundpreis und vergleicht sie mit deinem Abschlag. Die Daten stammen direkt aus dem Energie-Dashboard.
 
-[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=gaskosten-manager&category=plugin)
+[![Im Marktplatz öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=gaskosten-manager&category=plugin)
 
-### Funktionen
+## Inhalt
 
-- Monatliche Gesamtkosten auf einen Blick
-- Verbleibender Abschlag oder Budgetüberschreitung
-- Automatische Budgetampel: Grün unter 80 %, Orange ab 80 % bis 100 %, Rot bei Überschreitung
-- Aufklappbare Kostendetails und Übersicht der letzten zwölf Monate mit verfügbaren Daten
-- Automatische Sprache und Währung aus Home Assistant
-- Alle 24 EU-Amtssprachen sowie weitere europäische Sprachen
-- Unterstützung für helle und dunkle Themes
-- Grafischer Editor – keine YAML-Konfiguration und keine zusätzlichen Helfer nötig
+- [Funktionen](#funktionen)
+- [Installation](#installation)
+- [Dashboard](#dashboard)
+- [Kostenberechnung](#kostenberechnung)
+- [Sprachen und Währungen](#sprachen-und-währungen)
+- [Fehlerbehebung](#fehlerbehebung)
+- [Aktualisierungen und Support](#aktualisierungen-und-support)
+- [Lizenz](#lizenz)
 
-### Installation über HACS
+## Funktionen
 
-1. [Öffne HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=gaskosten-manager&category=plugin) und füge bei Bedarf unter **Benutzerdefinierte Repositorys** die Adresse `https://github.com/mirkohd1999/gaskosten-manager` als **Dashboard** hinzu.
-2. Lade Gaskosten Manager herunter.
-3. Aktualisiere den Browser.
-4. Bearbeite dein Dashboard, wähle **Karte hinzufügen** und suche nach **Gaskosten Manager**.
-5. Trage deinen monatlichen Abschlag und Grundpreis ein.
+| Bereich | Möglichkeiten |
+| --- | --- |
+| Gaskosten | Tageskosten, monatliche Gesamtkosten und bis zu zwölf Monate mit verfügbaren Statistiken |
+| Budget | Monatlicher Abschlag oder eigenes Gasbudget mit verbleibendem Betrag und Budgetampel |
+| Gastarif | Grundpreis pro Tag, Monat oder Jahr; aufgezeichnete Kosten aus dem Energie-Dashboard |
+| Prognose | Geschätzte Monatskosten und erwartetes Restbudget oder Überschreitung |
+| Dashboard | Grafischer Karteneditor, helle und dunkle Designs, kompakte Darstellung auf Smartphones |
+| Sprachen | Automatische Sprachwahl mit 42 Sprachcodes und unabhängiger Währungsauswahl |
 
-### Voraussetzungen und Berechnung
+**Grenzen:** Prognosen sind Schätzungen. Bei fehlenden oder widersprüchlichen Statistiken werden keine Ersatzmesswerte erzeugt.
 
-Im Energie-Dashboard muss der Gasverbrauch mit Gaskosten eingerichtet sein. Die Karte verwendet die vorhandenen Kostenstatistiken und aktualisiert sie regelmäßig. Der Tarif muss zur Sensoreinheit passen. Bei einem Volumenzähler (m³) und einem Tarif pro kWh kann eine vorgelagerte Umrechnung mit Brennwert und Zustandszahl nötig sein.
+## Installation
 
-- Gesamtkosten = Verbrauchskosten + monatlicher Grundpreis
-- Restbudget = monatlicher Abschlag − Gesamtkosten
+### Voraussetzungen
 
-Der Grundpreis darf nicht bereits in den Kostenstatistiken enthalten sein. Historische Arbeitspreise werden über die gespeicherten Kosten berücksichtigt; für historische Grundpreise verwendet die Karte den aktuell eingestellten Wert. Fehlende Monatsdaten werden nicht als null ausgegeben.
+- Home Assistant mit eingerichtetem [Energie-Dashboard](https://www.home-assistant.io/docs/energy/)
+- Aufgezeichnete Gaskosten für Kostenanzeigen und Prognosen
+- [Marktplatz](https://www.home-assistant.io/integrations/marketplace/) oder HACS für die empfohlene Installation
 
-## English
+Der Gaskosten Manager wird als **Dashboard-Erweiterung** installiert. Es sind keine zusätzlichen Helfer oder eine Einrichtung unter „Geräte & Dienste“ erforderlich.
 
-Gaskosten Manager is a multilingual Home Assistant dashboard card that displays your monthly gas costs, including the fixed monthly fee, and compares them with your monthly payment.
+### Direkt über den Marktplatz
 
-### Features
+1. Öffne **Einstellungen → Marktplatz** oder verwende den Installationsbutton oben.
+2. Suche nach **Gaskosten Manager**, öffne den Treffer und wähle **Installieren**.
+3. Aktualisiere den Browser mit **Strg + F5** und füge die Karte zum Dashboard hinzu.
 
-- Monthly total costs and remaining budget
-- Green, orange and red budget indicator
-- Expandable cost breakdown and monthly history
-- Automatic language and currency formatting
-- Visual configuration, light and dark themes
-- No YAML or additional helpers required
+### Alternative: Benutzerdefiniertes Repository
 
-### Installation
+Falls das Projekt nicht in der Suche erscheint, öffne **Einstellungen → Marktplatz → Über Link hinzufügen** und gib folgende GitHub-Adresse ein:
 
-1. [Open in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=mirkohd1999&repository=gaskosten-manager&category=plugin), or add this repository as a custom Dashboard repository.
-2. Download the card and refresh your browser.
-3. Edit your dashboard and add **Gaskosten Manager**.
-4. Enter your monthly payment and fixed fee.
+```text
+https://github.com/mirkohd1999/gaskosten-manager
+```
 
-### Requirements
+Verbinde bei Aufforderung dein GitHub-Konto. Wähle bei Bedarf den Typ **Dashboard** und installiere anschließend den Eintrag. In HACS kann dieselbe Adresse als benutzerdefiniertes Dashboard-Repository hinzugefügt werden.
 
-Gas costs must be configured in the Home Assistant Energy dashboard. The card uses recorded gas costs and adds the configured fixed monthly fee. Do not include that fee twice. Historic fixed fees are not stored separately. Currency formatting does not convert values; use the currency of your Energy dashboard.
+### Manuell ohne Marktplatz
 
-All 24 official EU languages and nine additional European languages are included, with English as fallback. Community translation feedback is welcome.
+1. Lade die Datei [`gaskosten-manager.js`](https://github.com/mirkohd1999/gaskosten-manager/releases/latest/download/gaskosten-manager.js) herunter.
+2. Speichere sie unter `/config/www/gaskosten-manager/gaskosten-manager.js`. Falls du den Ordner `www` neu angelegt hast, starte Home Assistant neu.
+3. Öffne **Einstellungen → Dashboards → ⋮ → Ressourcen** und füge `/local/gaskosten-manager/gaskosten-manager.js` als **JavaScript-Modul** hinzu. Aktiviere bei Bedarf den erweiterten Modus im Benutzerprofil.
+4. Aktualisiere den Browser mit **Strg + F5**.
 
-## Support & License
+Die JavaScript-Datei muss nur einmal eingebunden werden. Verwende nicht gleichzeitig eine manuelle und eine über den Marktplatz verwaltete Installation.
 
-Report problems or suggest improvements via [GitHub Issues](https://github.com/mirkohd1999/gaskosten-manager/issues). The project is distributed under the [MIT License](LICENSE).
+## Dashboard
 
-This card is an independent community project, not affiliated with Home Assistant or HACS.
+1. Öffne ein Dashboard und wähle **Bearbeiten → Karte hinzufügen**.
+2. Wähle **Gaskosten Manager** aus.
+3. Richte die Karte im Karteneditor ein und speichere sie.
+
+| Karte | Inhalt |
+| --- | --- |
+| **Gaskosten Manager** | Gaskosten, Budgetampel, Kostendetails, Monatsprognose und Monatsübersicht |
+
+### Einblicke
+
+<p align="center"><img src="docs/preview.svg" alt="Gaskosten Manager – illustrative Dashboard-Vorschau" width="420"></p>
+
+### Gaskosten Manager
+
+Im Karteneditor stellst du den monatlichen Abschlag oder dein Budget, den Grundpreis, dessen Zeitraum und die Währung ein. Die Gaskosten werden aus dem Energie-Dashboard übernommen. Die Budgetampel ist grün unter 80 %, orange ab 80 % und rot bei Budgetüberschreitung.
+
+Die aufklappbare Kostenprognose ist standardmäßig aktiviert. Sie benötigt mindestens drei abgeschlossene Tage mit vollständigen Kostendaten des laufenden Monats. Der laufende, noch nicht abgeschlossene Tag wird für die Prognose nicht verwendet.
+
+<details>
+<summary>Optionale YAML-Beispiele</summary>
+
+**Gaskosten Manager**
+
+```yaml
+type: custom:gaskosten-manager
+abschlag: 120
+grundpreis: 12.50
+grundpreis_zeitraum: month
+budget_typ: payment
+currency: EUR
+show_forecast: true
+```
+
+Grundpreis-Zeitraum: `day`, `month` oder `year`. Budgetart: `payment` oder `budget`. Eine leere Währungsangabe übernimmt die Home-Assistant-Währung. Vorhandene Konfigurationen bleiben kompatibel.
+
+Optional kann mit `kostensensor` eine eigene Kostenstatistik angegeben werden.
+
+Bei manueller Ressourcenverwaltung über YAML ergänze die vorhandene Ressourcenliste um:
+
+```yaml
+- url: /local/gaskosten-manager/gaskosten-manager.js
+  type: module
+```
+
+Bei einer Marktplatz-Installation mit YAML-Ressourcenverwaltung verwende stattdessen den im Installationsdialog angezeigten Ressourceneintrag.
+
+</details>
+
+## Kostenberechnung
+
+| Beispiel | Betrag |
+| --- | ---: |
+| Monatlicher Abschlag | 120,00 € |
+| Monatlicher Grundpreis | 12,50 € |
+| Verbrauchsbudget | 107,50 € |
+| Bisherige Verbrauchskosten | 30,00 € |
+| Gesamtkosten | **42,50 €** |
+| Verbleibendes Budget | **77,50 €** |
+| Budgetauslastung | 27,91 % |
+
+Gesamtkosten ergeben sich aus aufgezeichneten Gasverbrauchskosten plus Grundpreis. Der Grundpreis darf nicht bereits in den aufgezeichneten Kosten enthalten sein. Tagesgrundpreise werden mit den tatsächlichen Kalendertagen multipliziert, Jahresgrundpreise durch zwölf geteilt.
+
+<details>
+<summary>Weitere Hinweise zur Berechnung und Datenqualität</summary>
+
+- Das Verbrauchsbudget entspricht dem Monatsbudget abzüglich des monatlichen Grundpreises. Die Budgetauslastung bezieht sich bei positivem Verbrauchsbudget auf die aufgezeichneten Verbrauchskosten.
+- Die Monatsprognose berechnet den Durchschnitt der Verbrauchskosten aller abgeschlossenen Tage des laufenden Monats, multipliziert ihn mit den Kalendertagen und addiert den monatlichen Grundpreis. Die Differenz zum Abschlag ist das geschätzte Restbudget oder die Überschreitung.
+- Prognosen ersetzen keine Gasabrechnung. Wetter, Tarifwechsel und Verbrauchsschwankungen können die tatsächlichen Gaskosten erheblich verändern.
+- Historische Grundpreise beruhen auf der aktuellen Konfiguration. Der Tarif muss zur Sensoreinheit passen. Bei einem Volumenzähler (m³) und einem Tarif pro kWh kann eine vorgelagerte Umrechnung mit Brennwert und Zustandszahl nötig sein.
+- Die Statistikabfrage erfolgt etwa alle fünf Minuten. Die Recorder-Daten können verzögert vorliegen.
+
+</details>
+
+## Sprachen und Währungen
+
+Die Karte und der Karteneditor folgen der Sprache von Home Assistant. Unterstützt werden 42 Sprachcodes einschließlich aller 24 EU-Amtssprachen.
+
+<details>
+<summary>Unterstützte Sprachen</summary>
+
+Albanisch, Baskisch, Belarussisch, Bosnisch, Bulgarisch, Dänisch, Deutsch, Englisch, Estnisch, Finnisch, Französisch, Galicisch, Griechisch, Irisch, Isländisch, Italienisch, Katalanisch, Kroatisch, Lettisch, Litauisch, Luxemburgisch, Maltesisch, Mazedonisch, Niederländisch, Norwegisch (Bokmål und Nynorsk), Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Serbisch (Kyrillisch und Lateinisch), Slowakisch, Slowenisch, Spanisch, Tschechisch, Türkisch, Ukrainisch, Ungarisch und Walisisch. Der norwegische Sprachcode `no` wird ebenfalls unterstützt.
+
+</details>
+
+Bei nicht unterstützten Sprachen wird Englisch verwendet. Die Auswahl im Sprachmenü hängt von Home Assistant ab. Die Übersetzungen sind auf Vollständigkeit geprüft, aber nicht alle muttersprachlich lektoriert.
+
+Die Währung ist unabhängig von der Sprache wählbar, beispielsweise EUR, CHF, GBP, USD oder PLN. Die ausgewählte Währung muss mit den aufgezeichneten Kostendaten übereinstimmen. Eine Währungsumrechnung findet nicht statt.
+
+## Fehlerbehebung
+
+| Problem | Lösung |
+| --- | --- |
+| Neue Funktionen fehlen | Installierte Erweiterung prüfen und Browser mit **Strg + F5** aktualisieren |
+| Keine Gaskosten | Gasverbrauch und Gaskosten im Energie-Dashboard prüfen |
+| Keine Kostenprognose | Vollständige Kostendaten für mindestens drei abgeschlossene Tage des laufenden Monats prüfen |
+| Währung oder Kosten stimmen nicht | Währung, Gastarif, Sensoreinheit und Grundpreis-Einstellungen prüfen |
+
+## Aktualisierungen und Support
+
+Aktualisierungen findest du unter **Einstellungen → Aktualisierungen**. Bei manueller Installation ersetzt du die JavaScript-Datei selbst.
+
+- [Aktuelle Veröffentlichung und Downloads](https://github.com/mirkohd1999/gaskosten-manager/releases/latest)
+- [Änderungsverlauf](CHANGELOG.md)
+- [Fehler melden und Verbesserungen vorschlagen](https://github.com/mirkohd1999/gaskosten-manager/issues)
+
+## Lizenz
+
+Eigenständig entwickelt von [mirkohd1999](https://github.com/mirkohd1999) mit JavaScript und den Schnittstellen von Home Assistant. Die Karte benötigt keine zusätzlichen Kartenbibliotheken oder Cloud-Dienste. Automatisierte Logik- und Übersetzungstests unterstützen die Entwicklung.
+
+Dieses unabhängige Community-Projekt steht unter der [MIT-Lizenz](LICENSE) und ist kein offizielles Produkt von Home Assistant.

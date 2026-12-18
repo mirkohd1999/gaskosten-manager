@@ -1,0 +1,97 @@
+name: README übersetzen
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - scripts/translate_readme.py
+      - .github/workflows/translate-readme.yml
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - scripts/translate_readme.py
+      - .github/workflows/translate-readme.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-translation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/translate_readme.py --self-test
+
+  translate:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lang: [en, fr, es, it, nl, pl, pt, cs, da, sv, fi, bg, el, et, ga, hr, hu, lt, lv, mt, ro, sk, sl]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Argos Translate installieren
+        if: matrix.lang != 'hr' && matrix.lang != 'mt'
+        run: python -m pip install 'argostranslate==1.11.0'
+      - name: OPUS-MT für Kroatisch und Maltesisch installieren
+        if: matrix.lang == 'hr' || matrix.lang == 'mt'
+        run: |
+          python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'transformers>=4.51,<5' sentencepiece sacremoses
+      - name: Übersetzung erzeugen
+        env:
+          ARGOS_DEVICE_TYPE: cpu
+          ARGOS_INTER_THREADS: '1'
+          ARGOS_INTRA_THREADS: '2'
+          TARGET_LANGUAGE: ${{ matrix.lang }}
+        run: python scripts/translate_readme.py --lang "$TARGET_LANGUAGE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: readme-${{ matrix.lang }}
+          path: translated-readmes/README.*.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: translate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: readme-*
+          path: translated-readmes
+          merge-multiple: true
+      - name: Vollständigkeit prüfen und Sprachnavigation ergänzen
+        run: python scripts/translate_readme.py --publish
+      - name: Nur Dokumentation veröffentlichen
+        run: |
+          git add -A -- README.md 'README.*.md'
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: README-Übersetzungen aktualisieren'
+          git push origin HEAD:main
